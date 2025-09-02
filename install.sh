@@ -78,6 +78,10 @@ npm run test:integration
 echo -e "${BLUE}🔧 Initializing mem0 system...${NC}"
 npx ts-node scripts/claude-memory-helpers.ts init
 
+# Setup sample preferences
+echo -e "${BLUE}📝 Setting up sample preferences...${NC}"
+npx ts-node scripts/setup-sample-preferences.ts
+
 echo -e "${GREEN}"
 echo "✅ Installation completed successfully!"
 echo ""

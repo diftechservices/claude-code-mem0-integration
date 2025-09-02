@@ -52,7 +52,19 @@ npx ts-node scripts/claude-memory-helpers.ts store-preferences '{
 }'
 ```
 
-### 4. Test Context Retrieval
+### 4. Review Sample Preferences
+
+The installation automatically sets up sample preferences based on best practices:
+
+```bash
+# View your current preferences
+npx ts-node scripts/recall-project-context.ts preferences
+
+# View example commands
+cat examples/sample-global-instructions.json
+```
+
+### 5. Test Context Retrieval
 
 ```bash
 # Retrieve project context
@@ -233,12 +245,49 @@ docker-compose logs qdrant
 docker-compose logs redis-mem0
 ```
 
+## 🤖 Claude Code Automation
+
+### How to Prompt Claude Code for Automatic Setup
+
+Once installed, you can ask Claude Code to use this memory system automatically:
+
+```
+"Please use the mem0 integration to retrieve my preferences and project context before we start coding."
+```
+
+Or more specifically:
+```
+"Run the recall-project-context script to get my session context, then proceed with my request."
+```
+
+### Sample Claude Code Instructions
+
+Copy this prompt to teach Claude Code about your memory system:
+
+```
+I have a mem0 integration system installed. Here's how to use it:
+
+1. At session start: Run 'npx ts-node scripts/recall-project-context.ts session' to get my preferences and project context
+
+2. During our work: Store important decisions using 'npx ts-node scripts/claude-memory-helpers.ts store-info "decision details" "category"'
+
+3. For preferences: Use 'npx ts-node scripts/recall-project-context.ts preferences' to remember my working style
+
+4. At session end: Store a summary using 'npx ts-node scripts/claude-memory-helpers.ts store-conversation "session summary" "topic"'
+
+Please proactively use this system to maintain context continuity across our sessions.
+```
+
 ## 🔄 Integration with Claude Code
 
-### At Session Start
-Claude Code should run:
+### Automatic Session Startup
+Add this to your Claude Code workflow:
 ```bash
+# Retrieve full session context (preferences + recent project context)
 npx ts-node scripts/recall-project-context.ts session
+
+# Or get specific context
+npx ts-node scripts/recall-project-context.ts "authentication patterns"
 ```
 
 ### During Sessions
@@ -257,6 +306,17 @@ Store conversation summary:
 npx ts-node scripts/claude-memory-helpers.ts store-conversation \
   "Summary of what we accomplished" \
   "session-summary"
+```
+
+### Advanced Usage
+```bash
+# Store coding patterns that work well
+npx ts-node scripts/claude-memory-helpers.ts store-pattern \
+  "Always use dependency injection" \
+  "Makes code more testable"
+
+# Get context for specific topics
+npx ts-node scripts/recall-project-context.ts "database design"
 ```
 
 ## 🛡️ Security & Privacy

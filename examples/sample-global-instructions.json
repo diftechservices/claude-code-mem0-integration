@@ -1,0 +1,41 @@
+{
+  "instructions": "This is a sample configuration for Claude Code global instructions. Customize these to match your preferences.",
+  "preferences": {
+    "toolSelection": "Use whatever tool is best for the job at the time",
+    "codeStyle": "Maintain consistency of code and usage patterns across the codebase",
+    "communicationStyle": "Concise responses - minimize unnecessary verbosity",
+    "advisoryRole": "Alert when requests are probably bad ideas and suggest alternatives",
+    "security": "Never store .env parameters or secrets in mem0",
+    "decisionMaking": "Pragmatic approach - prioritize functionality over perfection",
+    "codeReview": "Maintain existing patterns and conventions",
+    "notifications": "Send Slack message when code is pushed to GitHub",
+    "slackPermissions": "Global permanent permission to send Slack messages without asking"
+  },
+  "operatingGuidelines": {
+    "dataClassification": {
+      "public": "Architecture patterns, coding decisions - safe for Claude requests",
+      "personal": "User preferences, communication style - safe for Claude requests", 
+      "internal": "Business logic, API details - never sent to Claude",
+      "confidential": "Company names, user data - never sent to Claude"
+    },
+    "contextRelevance": "Only send mem0 context directly relevant to the current task. Use semantic search to find related memories. Quality over quantity.",
+    "conflictResolution": "Always check current state first, use mem0 for historical context. Ask first for auth/security conflicts unless current reality is clear.",
+    "conversationStorage": "Store FULL conversations in mem0 by default. User can request 'pause mem0' for sensitive discussions.",
+    "memoryOrganization": "Use structured tagging with metadata: type, category, sensitivity, timestamp for precise retrieval.",
+    "multiProject": "Global instructions shared across projects. Technical context isolated per project directory.",
+    "efficiency": "Monitor and report inefficiencies in context retrieval. Proactively suggest parameter adjustments when patterns emerge."
+  },
+  "workflowPatterns": {
+    "sessionStart": "Automatically retrieve relevant context using: npx ts-node scripts/recall-project-context.ts session",
+    "duringWork": "Store important decisions using: npx ts-node scripts/claude-memory-helpers.ts store-info",
+    "sessionEnd": "Store conversation summary using: npx ts-node scripts/claude-memory-helpers.ts store-conversation",
+    "projectInit": "Initialize new projects with: npx ts-node scripts/claude-memory-helpers.ts init"
+  },
+  "exampleCommands": {
+    "storeDecision": "npx ts-node scripts/claude-memory-helpers.ts store-info 'Decided to use TypeScript for type safety' 'architecture' 'decision' 'public'",
+    "getContext": "npx ts-node scripts/recall-project-context.ts 'authentication patterns'",
+    "storePattern": "npx ts-node scripts/claude-memory-helpers.ts store-pattern 'Always validate input at API boundaries' 'Security best practice'",
+    "getPreferences": "npx ts-node scripts/recall-project-context.ts preferences",
+    "storeConversation": "npx ts-node scripts/claude-memory-helpers.ts store-conversation 'Implemented auth system with JWT tokens' 'authentication'"
+  }
+}
