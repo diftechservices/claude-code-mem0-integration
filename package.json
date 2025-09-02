@@ -1,0 +1,45 @@
+{
+  "name": "claude-code-mem0-integration",
+  "version": "1.0.0",
+  "description": "Memory integration system for Claude Code with persistent context across sessions",
+  "main": "dist/index.js",
+  "bin": {
+    "claude-mem0": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "test": "npm run test:integration",
+    "test:integration": "ts-node scripts/test-integration.ts",
+    "setup": "bash install.sh",
+    "start:docker": "docker-compose up -d",
+    "stop:docker": "docker-compose down",
+    "clean": "docker-compose down -v && rm -rf dist node_modules"
+  },
+  "keywords": [
+    "claude-code",
+    "mem0",
+    "memory",
+    "context",
+    "ai",
+    "productivity",
+    "qdrant",
+    "redis"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "mem0ai": "^2.1.37",
+    "@qdrant/js-client-rest": "^1.8.2",
+    "ioredis": "^5.3.2",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

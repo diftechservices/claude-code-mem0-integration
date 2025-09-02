@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: claude-mem0-qdrant
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+    environment:
+      - QDRANT__SERVICE__HTTP_PORT=6333
+    
+  redis-mem0:
+    image: redis:alpine
+    container_name: claude-mem0-redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_mem0_data:/data
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+volumes:
+  qdrant_data:
+    driver: local
+  redis_mem0_data:
+    driver: local
+
+networks:
+  default:
+    name: claude-mem0-network

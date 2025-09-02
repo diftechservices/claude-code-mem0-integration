@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx ts-node:*)",
+      "Bash(npm run test:*)",
+      "Bash(npm run *:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(npm test:*)",
+      "Bash(npm install)",
+      "Bash(npm install:*)",
+      "Bash(npm run lint)",
+      "Bash(npm run typecheck:*)",
+      "Bash(node:*)",
+      "Bash(tsx:*)",
+      "WebFetch(domain:hooks.slack.com)",
+      "Read(/Users/*/Projects/**)",
+      "Read(/Users/*/projects/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
